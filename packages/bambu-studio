@@ -1,0 +1,13 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+get_github_releases "bambulab/BambuStudio" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    URL=$(grep -E -m 1 "browser_download_url.*ubuntu-${UPSTREAM_VERSION_ID}.*\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    if [ -z "${URL}" ]; then
+        URL=$(grep -E -m 1 "browser_download_url.*ubuntu.*\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    fi
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="Bambu Studio"
+WEBSITE="https://bambulab.com"
+SUMMARY="3D printing slicer software for Bambu Lab printers"
