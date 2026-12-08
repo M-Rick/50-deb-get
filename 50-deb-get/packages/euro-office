@@ -10,6 +10,6 @@ if [ "${ACTION}" != prettylist ]; then
     VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
 fi
 PRETTY_NAME="Euro-Office"
-WEBSITE="https:// github.com/Euro-Office/DesktopEditors"
+WEBSITE="https://github.com/Euro-Office/DesktopEditors"
 SUMMARY="European open-source office suite (fork of ONLYOFFICE Desktop Editors)"
 
