@@ -1,7 +1,7 @@
 DEFVER=1
 ARCHS_SUPPORTED="amd64 arm64"
-get_github_releases "Euro-Office/DesktopEditors" "latest"
 if [ "${ACTION}" != prettylist ]; then
+    get_github_releases "Euro-Office/DesktopEditors" "latest"
     case "${HOST_ARCH}" in
         amd64) ARCH_REGEX="(amd64|x86_64)\.deb" ;;
         arm64) ARCH_REGEX="(arm64|aarch64)\.deb" ;;
@@ -10,5 +10,6 @@ if [ "${ACTION}" != prettylist ]; then
     VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
 fi
 PRETTY_NAME="Euro-Office"
-WEBSITE="https://github.com/Euro-Office/DesktopEditors"
+WEBSITE="https:// github.com/Euro-Office/DesktopEditors"
 SUMMARY="European open-source office suite (fork of ONLYOFFICE Desktop Editors)"
+
